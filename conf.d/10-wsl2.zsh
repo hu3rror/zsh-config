@@ -21,6 +21,7 @@ if [[ ! -f /usr/lib/libedit.so.2 && -f /usr/lib/libedit.so ]]; then
     echo "  sudo ln -s /usr/lib/libedit.so /usr/lib/libedit.so.2"
 fi
 
+# SSH_AUTH_SOCK 见 environment.d/50-ssh-agent.conf
 if command_is_available wsl2-ssh-agent && [[ -z "$SSH_AUTH_SOCK" || ! -S "$SSH_AUTH_SOCK" ]]; then
     eval "$(wsl2-ssh-agent)"
 fi
