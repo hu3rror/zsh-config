@@ -25,10 +25,7 @@ path=(
     $HOME/.local/bin(N-/)
     $CARGO_HOME/bin(N-/)
     $HOME/.fly/bin(N-/)
-    "/mnt/g/Program Files/Zed/bin"(N-/)
-    "/mnt/g/Applications/Scoop/apps/zed/current/bin"(N-/)
-    "/mnt/g/Applications/Scoop/apps/wu/current/bin"(N-/)
-    "/mnt/g/Program Files/Microsoft VS Code/bin"(N-/)
+    "/mnt/g/Applications/Scoop/apps/winc/current/bin"(N-/)
     "/mnt/c/Windows/system32"(N-/)
     "/mnt/c/Windows"(N-/)
     $path

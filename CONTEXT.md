@@ -79,7 +79,7 @@ With mise loading before `completion`, compinit ran early; the completion module
 
 ## Tool selection
 
-- **EDITOR as the tool-selection interface** — `30-env-tools` resolves the editor once (`nvim` > `vim` > `nano`) and exports the result via `EDITOR`/`VISUAL`/`MANPAGER`. `40-aliases` binds `vi`/`v`/`vim`/`edit` to the resolved `EDITOR` instead of re-probing. Invariant: `30-env-tools` always sets `EDITOR`, and its lexical position before `40-aliases` is load-bearing.
+- **EDITOR as the tool-selection interface** — `30-env-tools` resolves the editor once (`winc` > `nvim` > `vim` > `nano`; `winc` is invoked with `--wait`) and exports the result via `EDITOR`/`VISUAL`. `40-aliases` binds `vi`/`v`/`vim`/`edit` to the resolved `EDITOR` instead of re-probing. Invariant: `30-env-tools` always sets `EDITOR`, and its lexical position before `40-aliases` is load-bearing.
 - **EZA_AVAILABLE** — the eza availability flag, resolved once in `05-tools.zsh` (lexically before `26-fzf-tab`). Consumers (`26-fzf-tab` preview style, `40-aliases` ls aliases) branch on the flag; they never re-probe eza.
 - **paru: two decisions, different timing** — the `p` alias is a startup-time decision in `40-aliases`; `pac`'s helper selection is a call-time decision inside a lazy function. Both probe `command_is_available paru`, deliberately: `pac` must reflect system state at call time. Do not consolidate into a startup flag.
-- **MANPAGER asymmetry** — `MANPAGER` is nvim-only by design (`let paging=1` is nvim-specific syntax); the vim branch falls back to `PAGER`. Intentional, not a bug.
+- **MANPAGER asymmetry** — `MANPAGER` is set whenever `nvim` is available, independent of the chosen `EDITOR`; it is nvim-only by design (`let paging=1` is nvim-specific syntax). Without nvim, man falls back to `PAGER`. Intentional, not a bug.
